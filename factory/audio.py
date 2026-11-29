@@ -261,6 +261,9 @@ MOODS = {
     "epic": {"bpm": 100, "root": 50, "prog": [[0, 3, 7], [-2, 2, 5], [-4, 0, 3], [-5, -1, 2]]},     # Dm C Bb A
     "uplift": {"bpm": 110, "root": 55, "prog": [[0, 4, 7], [-5, -1, 2], [-3, 0, 4], [-7, -3, 0]]},  # G D Em C
     "tension": {"bpm": 90, "root": 52, "prog": [[0, 3, 7], [1, 4, 8], [0, 3, 7], [-2, 1, 5]]},
+    # sakin, rüya gibi: maj7 akorlar, yumuşak davul, trampet yok (uyku / rahatlama konuları)
+    "dream": {"bpm": 78, "root": 53, "prog": [[0, 4, 7, 11], [-1, 2, 7, 9], [-3, 0, 4, 7], [-5, -1, 2, 7]],
+              "kick": 0.45, "snap": 0.0, "hat": 0.45, "arp": 0.7, "lp": 900},
 }
 
 
@@ -292,6 +295,7 @@ def music(duration: float, mood="mystery", seed=0, drums_from=4.0, breaks=(), am
     rng = np.random.default_rng(seed)
     cfg = MOODS.get(mood, MOODS["mystery"])
     bpm, root, prog = cfg["bpm"], cfg["root"], cfg["prog"]
+    g_kick, g_snap, g_hat, g_arp, pad_lp = cfg.get("kick", 1.0), cfg.get("snap", 1.0), cfg.get("hat", 1.0), cfg.get("arp", 1.0), cfg.get("lp", 1100)
     beat = 60 / bpm
     bar = beat * 4
     n = int((duration + 2) * SR)
@@ -316,7 +320,7 @@ def music(duration: float, mood="mystery", seed=0, drums_from=4.0, breaks=(), am
             l = saw(f * 1.004, tt, rng.random()) + saw(f * 0.996, tt, rng.random())
             r = saw(f * 1.006, tt, rng.random()) + saw(f * 0.994, tt, rng.random())
             voice += np.stack([l, r], axis=1) * 0.12
-        voice = lp(voice, 1100 + 500 * np.sin(b * 0.7) ** 2, order=2)
+        voice = lp(voice, pad_lp + 500 * np.sin(b * 0.7) ** 2, order=2)
         voice *= env_asr(seg, 0.6, 1.1)[:, None]
         place(pad, voice, t0)
         # BAS: sekizlik nabız, kök notası
@@ -342,7 +346,7 @@ def music(duration: float, mood="mystery", seed=0, drums_from=4.0, breaks=(), am
             tb = np.arange(m) / SR
             note = lp(saw(f, tb) * 0.6 + np.sin(2 * np.pi * f * tb), 2600) * env_ad(m, 0.002, 0.09)
             i = int(ts * SR)
-            arp[i:i + m] += note[: max(0, min(m, n - i))] * (1.0 if k % 4 == 0 else 0.65)
+            arp[i:i + m] += note[: max(0, min(m, n - i))] * (1.0 if k % 4 == 0 else 0.65) * g_arp
         # DAVUL
         for k in range(16):
             ts = t0 + k * beat / 4
@@ -350,11 +354,11 @@ def music(duration: float, mood="mystery", seed=0, drums_from=4.0, breaks=(), am
                 continue
             i = int(ts * SR)
             if k in (0, 8) or (k == 10 and b % 2):
-                c = _kick(rng); drums[i:i + len(c)] += c[: max(0, min(len(c), n - i))]
-            if k in (4, 12):
-                c = _snap(rng) * 0.55; drums[i:i + len(c)] += c[: max(0, min(len(c), n - i))]
+                c = _kick(rng) * g_kick; drums[i:i + len(c)] += c[: max(0, min(len(c), n - i))]
+            if k in (4, 12) and g_snap > 0:
+                c = _snap(rng) * 0.55 * g_snap; drums[i:i + len(c)] += c[: max(0, min(len(c), n - i))]
             if k % 2 == 1:
-                c = _hat(rng, open_=(k == 15)) * (0.6 if k % 4 == 3 else 0.35); drums[i:i + len(c)] += c[: max(0, min(len(c), n - i))]
+                c = _hat(rng, open_=(k == 15)) * (0.6 if k % 4 == 3 else 0.35) * g_hat; drums[i:i + len(c)] += c[: max(0, min(len(c), n - i))]
 
     # arpej için ping-pong eko
     d = int(beat * 0.75 * SR)
@@ -374,6 +378,18 @@ def music(duration: float, mood="mystery", seed=0, drums_from=4.0, breaks=(), am
         wind = sweep(nz, lfo, "bandpass", width=0.8, block=1024)
         gust = 0.6 + 0.4 * np.sin(2 * np.pi * np.arange(n) / SR / 5.3) ** 2
         mix += pan(norm(wind * gust, 0.5), 0.4 * np.sin(np.arange(n) / SR / 3)) * db(-8)
+    if ambience == "rain":
+        # yağmur: yüksek geçiren pembe gürültü (hışırtı) + rastgele damla tıkırtıları
+        hiss = hp(pink(n, rng), 900)
+        hiss = lp(hiss, 7000) * (0.75 + 0.25 * np.sin(2 * np.pi * np.arange(n) / SR / 9.0))
+        drops = np.zeros(n)
+        for t0 in rng.uniform(0, n / SR, int(n / SR * 22)):
+            i = int(t0 * SR); L = int(0.012 * SR)
+            if i + L < n:
+                f = rng.uniform(2500, 6500)
+                drops[i:i + L] += np.sin(2 * np.pi * f * np.arange(L) / SR) * np.exp(-np.arange(L) / (0.002 * SR)) * rng.uniform(0.2, 1)
+        rain = np.stack([hiss * 0.9 + drops * rng.uniform(0.3, 1), hiss * 0.9 + np.roll(drops, 700)], axis=1)
+        mix += norm(rain, 0.4) * db(-9)
     mix = mix[: int(duration * SR)]
     fade = int(1.5 * SR)
     mix[-fade:] *= np.linspace(1, 0, fade)[:, None] ** 2

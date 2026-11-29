@@ -1,0 +1,162 @@
+{
+  "id": "90-dakika-kurali",
+  "title": "90 DAKİKA\nKURALI",
+  "mood": "dream",
+  "seed": 90,
+  "theme": {
+    "accent": "#FFD166",
+    "accent2": "#7B61FF"
+  },
+  "scenes": [
+    {
+      "text": "Alarmını rastgele kurma: uykun *90 dakikalık* döngülerle ilerliyor. Peki bu ne demek?",
+      "visual": {
+        "type": "bedroom",
+        "clock": "07:00",
+        "time": "morning",
+        "zs": false
+      }
+    },
+    {
+      "text": "Uyku tek parça değil. Ortalama *90 dakika* süren döngülerden oluşuyor ve bir gecede *4 ila 6* döngü yaşıyoruz.",
+      "visual": {
+        "type": "hypnogram",
+        "cycles": 5
+      },
+      "overlay": {
+        "count": {
+          "from": 0,
+          "to": 90,
+          "suffix": " dk",
+          "dur": 1.2
+        },
+        "sub": "bir döngü",
+        "y": 0.17
+      }
+    },
+    {
+      "text": "Her döngüde hafif uyku, derin uyku ve REM var. Derin uyku *40 dakikaya*, REM ise *1 saate* kadar uzayabiliyor.",
+      "visual": {
+        "type": "bars",
+        "unit": " dk",
+        "stagger": 0.7,
+        "items": [
+          {
+            "label": "Hafif\n(N1)",
+            "value": 7
+          },
+          {
+            "label": "N2",
+            "value": 25
+          },
+          {
+            "label": "Derin\n(N3)",
+            "value": 40
+          },
+          {
+            "label": "REM",
+            "value": 60,
+            "highlight": true
+          }
+        ]
+      },
+      "overlay": {
+        "sub": "yaklaşık üst sınırlar",
+        "y": 0.12,
+        "at": 0.2
+      }
+    },
+    {
+      "text": "Gecenin başında *derin uyku* daha uzun. Sabaha doğru ise *REM* uzuyor.",
+      "visual": {
+        "type": "bedroom",
+        "clock": "02:00"
+      }
+    },
+    {
+      "text": "Derin uykunun ortasında çalan bir alarm, seni daha *sersem* uyandırabiliyor.",
+      "visual": {
+        "type": "hypnogram",
+        "cycles": 5,
+        "highlight": "N3"
+      }
+    },
+    {
+      "text": "Bu yüzden uyku hesaplayıcıları, uyanma saatini döngülere göre öneriyor. Örneğin beş döngü: *7,5 saat.*",
+      "visual": {
+        "type": "dayring",
+        "from": 23,
+        "to": 6.5
+      },
+      "overlay": {
+        "big": "7,5 SAAT",
+        "sub": "5 döngü",
+        "y": 0.17
+      }
+    },
+    {
+      "text": "Sen alarmla mı uyanıyorsun, kendiliğinden mi? Yorumlara yaz, *takip et!*",
+      "visual": {
+        "type": "question",
+        "color": "#FFD166"
+      },
+      "overlay": {
+        "big": "SEN?",
+        "sub": "@allebenuyku",
+        "y": 0.17,
+        "at": 0.15
+      }
+    }
+  ],
+  "hook_options": [
+    {
+      "formula": "Negative Command",
+      "tr": "Alarmını rastgele kurma: uykun *90 dakikalık* döngülerle ilerliyor.",
+      "en": "Stop setting your alarm at random: your sleep runs in 90-minute cycles.",
+      "on_screen": "90 DAKİKA\nKURALI",
+      "score": 80.0,
+      "verdict": "STRONG"
+    },
+    {
+      "formula": "Wrong Way, Right Way",
+      "tr": "Alarmı yanlış kuruyor olabilirsin, ve suç sende değil.",
+      "en": "You might be setting your alarm wrong, and it is not your fault.",
+      "on_screen": "ALARMIN\nYANLIŞ MI?",
+      "score": 45.8,
+      "verdict": "WEAK"
+    },
+    {
+      "formula": "The Verbatim Question",
+      "tr": "Alarm çalmadan uyandığında neden daha zinde hissedersin?",
+      "en": "Why do you feel fresher when you wake up before the alarm?",
+      "on_screen": "ALARMDAN ÖNCE\nUYANDIN MI?",
+      "score": 45.0,
+      "verdict": "WEAK"
+    }
+  ],
+  "post": {
+    "title": "Alarmını 90 dakika kuralına göre kur ⏰",
+    "caption": "Uyku ortalama 90 dakikalık döngülerle ilerliyor ve bir gecede 4-6 döngü yaşıyoruz. Derin uykunun ortasında çalan alarm daha sersem uyandırabiliyor. Sen alarmla mı uyanıyorsun, kendiliğinden mi? 👇",
+    "cta": "Uyku serisinin devamı için takip et 🔔",
+    "hashtags": [
+      "uyku",
+      "uykudöngüsü",
+      "alarm",
+      "sağlıklıyaşam",
+      "allebenuyku"
+    ]
+  },
+  "sources": [
+    "Sleep Foundation – Stages of Sleep: döngü ortalaması ~90 dk, gecede 4-6 döngü; N1 1-7 dk, N2 10-25 dk, N3 20-40 dk, REM 10-60 dk; ilk REM kısa, sonrakiler ~1 saate kadar — sleepfoundation.org/stages-of-sleep",
+    "Uyku ataleti (sleep inertia): derin uykudan (N3) uyanınca sersemlik daha belirgin — Sleep Foundation / literatür",
+    "Uyku hesaplayıcıları 90 dk döngüye göre uyanma saati önerir (ör. Sleep Foundation Sleep Calculator)"
+  ],
+  "hook": {
+    "formula": "Negative Command",
+    "tr": "Alarmını rastgele kurma: uykun *90 dakikalık* döngülerle ilerliyor.",
+    "en": "Stop setting your alarm at random: your sleep runs in 90-minute cycles.",
+    "on_screen": "90 DAKİKA\nKURALI",
+    "score": 80.0,
+    "verdict": "STRONG"
+  }
+}

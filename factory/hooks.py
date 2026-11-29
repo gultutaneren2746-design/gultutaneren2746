@@ -53,14 +53,17 @@ def apply(script: dict, opt: dict) -> dict:
     """Kazanan kancayı 1. sahnenin başına koy (önceki kancanın ya da ilk cümlenin yerine), ekran kartını başlık yap."""
     sc0 = script["scenes"][0]
     text = sc0["text"].strip()
-    prev = (script.get("hook") or {}).get("tr", "")
     plain = text.replace("*", "")
+    cands = [(script.get("hook") or {}).get("tr", "")] + [o.get("tr", "") for o in script.get("hook_options", [])]
+    prev = max((c for c in cands if c and plain.startswith(c.replace("*", ""))), key=len, default="")
     if prev and plain.startswith(prev.replace("*", "")):
         # yıldızları koruyarak önceki kancanın kapladığı karakterleri say
         n, k = 0, 0
         while k < len(prev.replace("*", "")) and n < len(text):
             if text[n] != "*":
                 k += 1
+            n += 1
+        if text[:n].count("*") % 2 == 1 and text[n:n + 1] == "*":  # açık kalan vurguyu kapat
             n += 1
         rest = text[n:]
     else:

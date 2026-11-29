@@ -423,7 +423,7 @@ T.bars = (p, dur) => {
     return { mesh, it, h: Math.max(0.15, (it.value / max) * H) };
   });
   const hfov = 2 * Math.atan(Math.tan(THREE.MathUtils.degToRad(B.cam.fov / 2)) * B.cam.aspect);
-  const dist = Math.max((totalW / 2 + 2.6) / Math.tan(hfov / 2), 30);
+  const dist = Math.max((totalW / 2 + 2.6) / Math.tan(hfov / 2), 50);   // az sütunda dikey taşmayı önle
   const stagger = p.stagger ?? Math.min(0.9, (dur - 1.5) / Math.max(1, items.length));
   const S = { ...B, labels: [] };
   S.update = (lt) => {
@@ -770,6 +770,14 @@ function drawLabels(S) {
       const lines = String(L.text).split('\n');
       lines.forEach((ln, i) => outlinedText(up(ln), x, y + 34 + i * 48, { size: fitSize(up(ln), 42, 260), fill: L.hl ? ACCENT : '#e8ecff' }));
     } else if (L.kind === 'tick') outlinedText(L.text, x + 40, y, { size: 44, fill: '#dff3ff', align: 'left' });
+    else if (L.kind === 'tickC') outlinedText(L.text, x, y, { size: 40, fill: '#dff3ff' });
+    else if (L.kind === 'tickL') outlinedText(up(L.text), x - 16, y, { size: 40, fill: L.color || '#ffffff', align: 'right' });
+    else if (L.kind === 'side') {
+      const t = up(L.text); setFont(40, 900); const w = octx.measureText(t).width + 44;
+      octx.strokeStyle = 'rgba(255,255,255,0.6)'; octx.lineWidth = 3; octx.beginPath(); octx.moveTo(x, y); octx.lineTo(x + 30, y); octx.stroke();
+      pill(t, x + 30 + w / 2, y, { size: 40 });
+      if (L.sub) outlinedText(up(L.sub), x + 30 + w / 2, y + 58, { size: 32 });
+    }
     else {
       pill(up(L.text), x, y, { size: 46 });
       if (L.sub) outlinedText(up(L.sub), x, y + 70, { size: 38 });

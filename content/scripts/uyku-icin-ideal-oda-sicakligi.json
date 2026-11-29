@@ -1,0 +1,158 @@
+{
+  "id": "uyku-icin-ideal-oda-sicakligi",
+  "title": "24 DERECEDE\nUYUMA",
+  "mood": "dream",
+  "ambience": "rain",
+  "seed": 18,
+  "theme": {
+    "accent": "#FFD166",
+    "accent2": "#7B61FF"
+  },
+  "scenes": [
+    {
+      "text": "24 derecede uyuma: ideal aralık *16 ile 19 derece.* Peki neden bu kadar serin?",
+      "visual": {
+        "type": "thermometer",
+        "from": 24,
+        "to": 18,
+        "min": 0,
+        "max": 30
+      },
+      "overlay": {
+        "temp": true,
+        "y": 0.34,
+        "at": 0
+      }
+    },
+    {
+      "text": "Bu aralık kişiden kişiye birkaç derece değişebiliyor. Ama ortak nokta hep aynı: *serin* bir oda.",
+      "visual": {
+        "type": "bedroom",
+        "thermostat": "18°C",
+        "clock": "23:30"
+      },
+      "overlay": {
+        "big": "16–19 °C",
+        "sub": "önerilen aralık",
+        "y": 0.17
+      }
+    },
+    {
+      "text": "Çünkü uykuya hazırlanırken vücut ısın *doğal olarak* düşüyor.",
+      "visual": {
+        "type": "dayring",
+        "from": 22,
+        "to": 6,
+        "label": "vücut ısısı düşer"
+      }
+    },
+    {
+      "text": "Serin bir oda bu düşüşe yardım ediyor ve uykuya dalmayı *kolaylaştırabiliyor.*",
+      "visual": {
+        "type": "bedroom",
+        "thermostat": "18°C",
+        "clock": "00:30"
+      }
+    },
+    {
+      "text": "Aşırı sıcak bir oda ise, serin bir odadan genelde *daha çok* uyku bozuyor.",
+      "visual": {
+        "type": "thermometer",
+        "from": 18,
+        "to": 27,
+        "min": 0,
+        "max": 30
+      },
+      "overlay": {
+        "temp": true,
+        "y": 0.17,
+        "at": 0
+      }
+    },
+    {
+      "text": "Isı sadece havada değil. Bazı yatak ve nevresimler ısıyı daha çok tutabiliyor, bu yüzden *nefes alan* katmanlar önemli.",
+      "visual": {
+        "type": "mattress"
+      }
+    },
+    {
+      "text": "Senin odan kaç derece? Yorumlara yaz, *takip et!*",
+      "visual": {
+        "type": "question",
+        "color": "#FFD166"
+      },
+      "overlay": {
+        "big": "KAÇ DERECE?",
+        "sub": "@allebenuyku",
+        "y": 0.17,
+        "at": 0.15
+      }
+    }
+  ],
+  "hook_options": [
+    {
+      "formula": "Negative Command",
+      "tr": "24 derecede uyuma: ideal aralık *16 ile 19 derece.*",
+      "en": "Stop sleeping at 24 degrees: the ideal is 16 to 19.",
+      "on_screen": "24 DERECEDE\nUYUMA",
+      "score": 83.2,
+      "verdict": "STRONG"
+    },
+    {
+      "formula": "Negative Command",
+      "tr": "24 derecede uyumayı bırak. Uzmanlara göre ideal aralık *16 ile 19 derece.*",
+      "en": "Stop sleeping at 24 degrees. Experts say 16 to 19 is the range.",
+      "on_screen": "24 DERECEDE\nUYUMA",
+      "score": 80.4,
+      "verdict": "STRONG"
+    },
+    {
+      "formula": "The Statistic",
+      "tr": "Uyku için ideal oda sıcaklığı sadece *16 ile 19 derece.*",
+      "en": "The ideal bedroom temperature for sleep is only 16 to 19 degrees.",
+      "on_screen": "16–19 °C",
+      "score": 54.0,
+      "verdict": "OK"
+    },
+    {
+      "formula": "Negative Command",
+      "tr": "Sıcak odada uyuma: serin oda, uykuya dalmayı *kolaylaştırabilir.*",
+      "en": "Don't sleep in a hot room: a cool room can help you fall asleep.",
+      "on_screen": "SICAK ODADA\nUYUMA",
+      "score": 48.1,
+      "verdict": "WEAK"
+    },
+    {
+      "formula": "The Verbatim Question",
+      "tr": "Kaç derecede uyuyorsun? Uzmanlara göre ideal aralık *16 ile 19 derece.*",
+      "en": "What temperature do you sleep at? Experts say the ideal range is 16 to 19 degrees.",
+      "on_screen": "KAÇ DERECEDE\nUYUYORSUN?",
+      "score": 44.5,
+      "verdict": "WEAK"
+    }
+  ],
+  "post": {
+    "title": "Uyku için ideal oda sıcaklığı kaç derece? 🌡️",
+    "caption": "Yaygın öneri, yatak odasının yaklaşık 16-19 °C olması; ideal değer kişiden kişiye birkaç derece değişebiliyor. Vücut ısısı uykuya hazırlanırken doğal olarak düşüyor ve serin oda bu düşüşe yardım ediyor. Senin odan kaç derece? 👇",
+    "cta": "Uyku serisinin devamı için takip et 🔔",
+    "hashtags": [
+      "uyku",
+      "uykukalitesi",
+      "odasıcaklığı",
+      "sağlıklıyaşam",
+      "allebenuyku"
+    ]
+  },
+  "sources": [
+    "Cleveland Clinic: yetişkinler için ideal yatak odası sıcaklığı 60-67 °F (≈15,6-19,4 °C) — health.clevelandclinic.org/what-is-the-ideal-sleeping-temperature-for-my-bedroom/",
+    "Sleep Foundation – Best Temperature for Sleep / Bedroom Temperature: çekirdek vücut ısısı uykuya hazırlanırken düşer; aşırı sıcak oda soğuktan daha zararlı — sleepfoundation.org/bedroom-environment/best-temperature-for-sleep ; sleepfoundation.org/sleep-hygiene/bedroom-temperature"
+  ],
+  "hook": {
+    "formula": "Negative Command",
+    "tr": "24 derecede uyuma: ideal aralık *16 ile 19 derece.*",
+    "en": "Stop sleeping at 24 degrees: the ideal is 16 to 19.",
+    "on_screen": "24 DERECEDE\nUYUMA",
+    "score": 83.2,
+    "verdict": "STRONG"
+  }
+}

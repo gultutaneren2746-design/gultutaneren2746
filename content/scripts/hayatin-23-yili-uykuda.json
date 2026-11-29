@@ -1,0 +1,166 @@
+{
+  "id": "hayatin-23-yili-uykuda",
+  "title": "HAYATININ\n23 YILI",
+  "mood": "dream",
+  "ambience": "rain",
+  "seed": 23,
+  "theme": {
+    "accent": "#FFD166",
+    "accent2": "#7B61FF"
+  },
+  "scenes": [
+    {
+      "text": "Kimse söylemiyor ama hayatının *23 yılı* uykuda geçecek. Peki bu süreyi neyin üstünde geçirdiğini hiç düşündün mü?",
+      "visual": {
+        "type": "dayring",
+        "from": 23,
+        "to": 6
+      },
+      "overlay": {
+        "count": {
+          "from": 0,
+          "to": 23,
+          "suffix": " yıl",
+          "dur": 1.3
+        },
+        "sub": "uykuda",
+        "y": 0.34
+      }
+    },
+    {
+      "text": "Uzmanlar, yetişkinlerin her gece en az *7 saat* uyumasını öneriyor.",
+      "visual": {
+        "type": "bedroom",
+        "clock": "23:00"
+      },
+      "overlay": {
+        "big": "7+ SAAT",
+        "sub": "önerilen",
+        "y": 0.17
+      }
+    },
+    {
+      "text": "7 saat, bir günün neredeyse *üçte biri* demek.",
+      "visual": {
+        "type": "dayring",
+        "from": 23,
+        "to": 6
+      },
+      "overlay": {
+        "live": {
+          "suffix": " saat"
+        },
+        "y": 0.17,
+        "at": 0
+      }
+    },
+    {
+      "text": "80 yıllık bir ömürde bu, yaklaşık *23 yıl* ediyor.",
+      "visual": {
+        "type": "bars",
+        "unit": " yıl",
+        "stagger": 0.9,
+        "items": [
+          {
+            "label": "Bir ömür",
+            "value": 80
+          },
+          {
+            "label": "Uykuda",
+            "value": 23,
+            "highlight": true
+          }
+        ]
+      },
+      "overlay": {
+        "sub": "7 saat × 80 yıl",
+        "y": 0.12,
+        "at": 0.2
+      }
+    },
+    {
+      "text": "Üstelik uyku düz bir çizgi değil: gece boyunca *hafif*, *derin* ve *REM* uykusu arasında dolaşıyorsun.",
+      "visual": {
+        "type": "hypnogram",
+        "cycles": 5
+      }
+    },
+    {
+      "text": "Düzenli kısa uyku ise kalp hastalığı ve tip 2 diyabet gibi risklerle *ilişkilendiriliyor.*",
+      "visual": {
+        "type": "bedroom",
+        "clock": "03:00"
+      }
+    },
+    {
+      "text": "Yani yatağın, hayatının en uzun mesaisini seninle yapıyor. Altındaki her *katman* bu yüzden önemli.",
+      "visual": {
+        "type": "mattress"
+      }
+    },
+    {
+      "text": "Sen gecede kaç saat uyuyorsun? Yorumlara yaz, uyku serisinin devamı için *takip et!*",
+      "visual": {
+        "type": "question",
+        "color": "#FFD166"
+      },
+      "overlay": {
+        "big": "KAÇ SAAT?",
+        "sub": "@allebenuyku",
+        "y": 0.17,
+        "at": 0.15
+      }
+    }
+  ],
+  "hook_options": [
+    {
+      "formula": "Nobody Tells You",
+      "tr": "Kimse söylemiyor ama hayatının *23 yılı* uykuda geçecek.",
+      "en": "Nobody tells you, but 23 years of your life will be spent asleep.",
+      "on_screen": "HAYATININ\n23 YILI",
+      "score": 84.2,
+      "verdict": "STRONG"
+    },
+    {
+      "formula": "Permission",
+      "tr": "Sadece 7 saat uyusan bile, ömrünün *23 yılı* uykuda geçiyor.",
+      "en": "Even if you only sleep 7 hours, 23 years of your life go to sleep.",
+      "on_screen": "7 SAAT =\n23 YIL",
+      "score": 73.0,
+      "verdict": "STRONG"
+    },
+    {
+      "formula": "The Statistic",
+      "tr": "Hayatının yaklaşık *23 yılını* uyuyarak geçireceksin.",
+      "en": "You will spend about 23 years of your life asleep.",
+      "on_screen": "23 YIL\nUYKUDA",
+      "score": 48.2,
+      "verdict": "WEAK"
+    }
+  ],
+  "post": {
+    "title": "Hayatının 23 yılı uykuda geçiyor 😴",
+    "caption": "Uzmanlar yetişkinlere gecede en az 7 saat uyku öneriyor. 80 yıllık bir ömürde bu yaklaşık 23 yıl ediyor (7 saat × 365 gün × 80 yıl). Sen gecede kaç saat uyuyorsun? 👇",
+    "cta": "Uyku serisinin devamı için takip et 🔔",
+    "hashtags": [
+      "uyku",
+      "uykudüzeni",
+      "sağlıklıyaşam",
+      "yatak",
+      "allebenuyku"
+    ]
+  },
+  "sources": [
+    "AASM & SRS (2015) yetişkin uyku süresi uzlaşı bildirgesi: 18-60 yaş için gecede 7 saat ve üzeri — aasm.org/advocacy/position-statements/adult-sleep-duration-health-advisory/ ; pubmed.ncbi.nlm.nih.gov/25979105/",
+    "23 yıl hesabı: 7 saat × 365 × 80 / 8.760 saat ≈ 23,3 yıl (önerilen asgari süreye göre hesap)",
+    "Sleep Foundation – Stages of Sleep: döngü ortalaması ~90 dk, gecede 4-6 döngü; N1 1-7 dk, N2 10-25 dk, N3 20-40 dk, REM 10-60 dk; ilk REM kısa, sonrakiler ~1 saate kadar — sleepfoundation.org/stages-of-sleep"
+  ],
+  "hook": {
+    "formula": "Nobody Tells You",
+    "tr": "Kimse söylemiyor ama hayatının *23 yılı* uykuda geçecek.",
+    "en": "Nobody tells you, but 23 years of your life will be spent asleep.",
+    "on_screen": "HAYATININ\n23 YILI",
+    "score": 84.2,
+    "verdict": "STRONG"
+  }
+}
