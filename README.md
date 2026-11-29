@@ -54,6 +54,17 @@ Hangi sesin hoşunuza gittiğini seçmek için: `python -m factory voices [--gem
 Tüm motorlarda ses zinciri: formant korumalı hızlandırma (rubberband), de-esser, kompresör,
 sıcaklık/anlaşılırlık EQ'su ve mikste hafif oda yankısı.
 
+## Instagram
+
+```bash
+python -m factory ig content/scripts/<id>.json   # Reels kontrolü + output/<id>/instagram.json / instagram.txt
+```
+
+`instagram.json`, Metricool'un planlama gövdesidir (REEL, kapak karesi, yapay zekâ beyanı, ≤5 hashtag);
+yalnızca videonun herkese açık URL'si eklenir. Claude Code'da **`/instagram-agent`** skill'i
+(`.claude/skills/instagram-agent/`) konudan Metricool planlamasına kadar tüm akışı yürütür ve her
+paylaşımdan önce onay ister.
+
 ## Sürekli üretim (GitHub Actions)
 
 `.github/workflows/daily-shorts.yml` her gün `content/queue.txt` içindeki sıradaki konuyu alır,

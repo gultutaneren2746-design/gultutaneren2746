@@ -91,6 +91,17 @@ def cmd_voices(a):
                 print(f"gemini {g}: {e}")
 
 
+def cmd_ig(a):
+    from .instagram import pack
+    import json as _j
+    for s in a.scripts:
+        p = pack(Path(s), Path(a.out))
+        d = _j.loads(p.read_text(encoding="utf-8"))
+        print(p)
+        print("  kontrol:", "sorun yok" if not d["checks"] else "; ".join(d["checks"]))
+        print("  açıklama:", len(d["info"]["text"]), "karakter")
+
+
 def main():
     ap = argparse.ArgumentParser(prog="factory")
     ap.add_argument("--out", default=str(ROOT / "output"))
@@ -101,6 +112,7 @@ def main():
     au = sub.add_parser("auto"); au.add_argument("--count", type=int, default=1); au.set_defaults(f=cmd_auto)
     vo = sub.add_parser("voices"); vo.add_argument("--text", default="Deniz seviyesinden tam iki bin dört yüz metre yukarıda bir okul var. Ve bu okulda sadece iki öğrenci okuyor!")
     vo.add_argument("--limit", type=int, default=12); vo.add_argument("--gemini", action="store_true"); vo.set_defaults(f=cmd_voices)
+    ig = sub.add_parser("ig"); ig.add_argument("scripts", nargs="+"); ig.set_defaults(f=cmd_ig)
     st = sub.add_parser("stills"); st.add_argument("script"); st.add_argument("--at", type=float, default=0.6); st.set_defaults(f=cmd_stills)
     a = ap.parse_args()
     a.f(a)
