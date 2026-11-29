@@ -133,7 +133,7 @@ def build_timeline(script: dict, workdir: Path) -> tuple[dict, list[Path]]:
     for i in range(len(scenes)):
         sw = [w for w in words_all if w["scene"] == i]
         for ch in TP.chunk_words(sw, script.get("caption_words", 3)):
-            chunks.append({"s": ch[0]["s"], "words": [{"t": w["t"], "s": w["s"], "emph": w["emph"]} for w in ch]})
+            chunks.append({"s": ch[0]["s"], "words": [{"t": w["t"], "raw": w["raw"], "s": w["s"], "emph": w["emph"]} for w in ch]})
     for k, c in enumerate(chunks):
         nxt = chunks[k + 1]["s"] if k + 1 < len(chunks) else duration
         last_w = c["words"][-1]["s"]
@@ -227,7 +227,12 @@ def build(script_path: str | Path, out_root: str | Path = ROOT / "output", worke
 
     tl, wavs = build_timeline(script, work)
     tl_path = work / "timeline.json"
+    from .hooks import hook_seconds, MAX_HOOK_SEC
+    hs = hook_seconds(tl, (script.get("hook") or {}).get("tr"))
+    tl["hookSeconds"] = hs
     tl_path.write_text(json.dumps(tl, ensure_ascii=False, indent=1), encoding="utf-8")
+    if hs > MAX_HOOK_SEC:
+        log(f"UYARI: kanca {hs:.1f} sn sürüyor (ig-reel kuralı ≤{MAX_HOOK_SEC:.0f} sn) – ilk cümleyi kısaltın")
     log(f"zaman çizelgesi: {tl['duration']:.1f} sn, {len(tl['scenes'])} sahne, {len(tl['captions'])} altyazı parçası, {len(tl['events'])} ses olayı")
 
     mix = build_audio(script, tl, wavs, work / "mix.wav")

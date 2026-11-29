@@ -100,6 +100,30 @@ def cmd_ig(a):
         print(p)
         print("  kontrol:", "sorun yok" if not d["checks"] else "; ".join(d["checks"]))
         print("  açıklama:", len(d["info"]["text"]), "karakter")
+        for c in d.get("caption_lint", []):
+            print(f"    {c['status']:5} {c['check']:16} {c['detail']}")
+
+
+def cmd_hook(a):
+    """Senaryodaki kanca seçeneklerini /ig-reel puanlayıcısıyla sırala; --apply ile en iyisini uygula."""
+    from . import hooks as H
+    p = Path(a.script)
+    script = json.loads(p.read_text(encoding="utf-8"))
+    opts = script.get("hook_options") or []
+    if a.en:  # mevcut ilk cümleyi de yarıştır (İngilizce karşılığı verilmeli)
+        opts = opts + [{"formula": "mevcut", "tr": H.first_sentence(script["scenes"][0]["text"]).replace("*", ""), "en": a.en}]
+    if not opts:
+        sys.exit("senaryoda 'hook_options' yok: [{formula, tr, en, on_screen}] ekleyin veya --en verin")
+    ranked = H.rank(opts)
+    print(H.table(ranked))
+    if a.apply:
+        best = ranked[0]
+        if best["score"] < H.PASS and not a.force:
+            sys.exit("en iyi kanca 50 altında; uygulanmadı (--force ile zorlayabilirsiniz)")
+        H.apply(script, best)
+        script["hook_options"] = [{k: o[k] for k in ("formula", "tr", "en", "on_screen", "score", "verdict") if k in o} for o in ranked]
+        p.write_text(json.dumps(script, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        print(f"uygulandı: {best['tr']}")
 
 
 def main():
@@ -113,6 +137,8 @@ def main():
     vo = sub.add_parser("voices"); vo.add_argument("--text", default="Deniz seviyesinden tam iki bin dört yüz metre yukarıda bir okul var. Ve bu okulda sadece iki öğrenci okuyor!")
     vo.add_argument("--limit", type=int, default=12); vo.add_argument("--gemini", action="store_true"); vo.set_defaults(f=cmd_voices)
     ig = sub.add_parser("ig"); ig.add_argument("scripts", nargs="+"); ig.set_defaults(f=cmd_ig)
+    hk = sub.add_parser("hook"); hk.add_argument("script"); hk.add_argument("--en", help="mevcut ilk cümlenin İngilizce karşılığı")
+    hk.add_argument("--apply", action="store_true"); hk.add_argument("--force", action="store_true"); hk.set_defaults(f=cmd_hook)
     st = sub.add_parser("stills"); st.add_argument("script"); st.add_argument("--at", type=float, default=0.6); st.set_defaults(f=cmd_stills)
     a = ap.parse_args()
     a.f(a)

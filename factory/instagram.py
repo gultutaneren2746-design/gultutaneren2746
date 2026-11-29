@@ -68,6 +68,29 @@ def caption(script: dict, limit_tags: int = HASHTAG_MAX) -> str:
     return text
 
 
+CAPTION_LINT = Path(__file__).resolve().parent.parent / ".claude" / "skills" / "ig-caption" / "caption.py"
+_FOLD = str.maketrans("çğıöşüÇĞİÖŞÜ", "cgiosuCGIOSU")
+TR_ASKS = re.compile(r"(?i)takip et|yorum(lara)? yaz|kaydet|paylaş|beğen|link|DM|mesaj at")
+
+
+def lint_caption(text: str) -> list[dict]:
+    """/ig-caption denetleyicisi. Türkçe harfler ASCII'ye katlanır (1:1, uzunluk aynı) ki hashtag'ler bölünmesin.
+    Denetleyicinin çağrı (ask) kalıpları İngilizce olduğundan ONE ASK Türkçe kalıplarla yeniden değerlendirilir."""
+    if not CAPTION_LINT.exists():
+        return [{"check": "IG-CAPTION", "status": "SKIP", "detail": "ig-caption skill'i kurulu değil"}]
+    r = subprocess.run(["python3", "-I", str(CAPTION_LINT), "-", "--json"], input=text.translate(_FOLD),
+                       capture_output=True, text=True)
+    if r.returncode not in (0, 1) or not r.stdout.strip():
+        return [{"check": "IG-CAPTION", "status": "ERROR", "detail": r.stderr.strip()[:200]}]
+    checks = json.loads(r.stdout)["checks"]
+    for c in checks:
+        if c["check"] == "ONE ASK" and c["status"] != "PASS":
+            n = len(TR_ASKS.findall(text))
+            c.update(status="PASS" if n == 1 else "WARN",
+                     detail=f"{n} Türkçe çağrı" + ("" if n == 1 else " (tek bir çağrı önerilir)"))
+    return checks
+
+
 def pack(script_path: Path, out_root: Path) -> Path:
     script = json.loads(Path(script_path).read_text(encoding="utf-8"))
     d = out_root / script["id"]
@@ -98,7 +121,9 @@ def pack(script_path: Path, out_root: Path) -> Path:
     }
     if cover_ms:
         info["videoCoverMilliseconds"] = cover_ms
-    (d / "instagram.json").write_text(json.dumps({"info": info, "checks": issues, "sources": script.get("sources", [])},
+    lint = lint_caption(text)
+    (d / "instagram.json").write_text(json.dumps({"info": info, "checks": issues, "caption_lint": lint,
+                                                  "hook": script.get("hook"), "sources": script.get("sources", [])},
                                                  ensure_ascii=False, indent=2), encoding="utf-8")
     (d / "instagram.txt").write_text(text, encoding="utf-8")
     return d / "instagram.json"

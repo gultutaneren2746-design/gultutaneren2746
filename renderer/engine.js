@@ -818,7 +818,7 @@ function drawTitle(t) {
   octx.save(); octx.globalAlpha = a;
   lines.forEach((ln, i) => {
     const s = easeOutBack(clamp((t - i * 0.12) / 0.35));
-    octx.save(); octx.translate(OUT_W / 2, OUT_H * 0.14 + i * 118); octx.scale(s, s);
+    octx.save(); octx.translate(OUT_W / 2, OUT_H * 0.155 + i * 118); octx.scale(s, s);
     const txt = up(ln);
     outlinedText(txt, 0, 0, { size: fitSize(txt, 104, OUT_W * 0.9), fill: i % 2 ? ACCENT : '#ffffff', sw: 0.17 });
     octx.restore();
@@ -837,7 +837,7 @@ function drawCaptions(t) {
   const space = octx.measureText(' ').width;
   let widths = words.map((w) => octx.measureText(w.u).width);
   let total = widths.reduce((a, b) => a + b, 0) + space * (words.length - 1);
-  const maxW = OUT_W * 0.86;
+  const maxW = OUT_W * (TL.captionMaxW ?? 0.74);   // ig-reel güvenli alan: sağdaki 230 px boş
   let lines = [words.map((_, i) => i)];
   let size = base;
   if (total > maxW && words.length > 1) {
@@ -852,13 +852,14 @@ function drawCaptions(t) {
   } else if (total > maxW) size = base * maxW / total;
   const pop = easeOutBack(clamp((t - c.s) / 0.14));
   const cy = OUT_H * (TL.captionY ?? 0.7);
-  octx.save(); octx.translate(OUT_W / 2, cy); octx.scale(0.85 + 0.15 * pop, 0.85 + 0.15 * pop); octx.translate(-OUT_W / 2, -cy);
+  const cx0 = OUT_W * (TL.captionX ?? 0.445);
+  octx.save(); octx.translate(cx0, cy); octx.scale(0.85 + 0.15 * pop, 0.85 + 0.15 * pop); octx.translate(-cx0, -cy);
   setFont(size);
   const sp = octx.measureText(' ').width;
   lines.forEach((ln, li) => {
     const ws = ln.map((i) => octx.measureText(words[i].u).width);
     const lw = ws.reduce((a, b) => a + b, 0) + sp * (ln.length - 1);
-    let x = OUT_W / 2 - lw / 2;
+    let x = OUT_W * (TL.captionX ?? 0.445) - lw / 2;
     const y = cy + (li - (lines.length - 1) / 2) * size * 1.18;
     ln.forEach((i, j) => {
       const w = words[i]; const ww = ws[j];

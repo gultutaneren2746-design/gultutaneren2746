@@ -1,12 +1,12 @@
 {
   "id": "turkiyenin-en-yuksek-okulu",
-  "title": "Türkiye'nin en yüksek\nokulu?",
+  "title": "SADECE\n2 ÖĞRENCİ",
   "mood": "mystery",
   "ambience": "wind",
   "seed": 2400,
   "scenes": [
     {
-      "text": "Deniz seviyesinden tam *2.400 metre* yukarıda bir okul var. Ve bu okulda sadece *iki öğrenci* okuyor.",
+      "text": "Sadece *iki öğrenci*. Bu kadar yüksek bir okul hiç görmedin. Peki burada ders nasıl işleniyor?",
       "visual": {
         "type": "mountains",
         "pin": {
@@ -165,5 +165,47 @@
     "Dünyanın en yüksek okulu, Pumajiangtangxiang İlkokulu (Tibet, Çin), 5.022 m: guinnessworldrecords.com/world-records/542303-highest-school-ever",
     "Ankara rakımı ~938 m, Kars rakımı ~1.768 m (Vikipedi)",
     "NOT: 'Türkiye'nin en yüksek okulu' iddiası resmi olarak doğrulanmadı; videoda 'en yüksek rakımlı okullarından biri' denildi."
-  ]
+  ],
+  "hook_options": [
+    {
+      "formula": "The Statistic",
+      "tr": "Sadece *iki öğrenci*. Bu kadar yüksek bir okul hiç görmedin.",
+      "en": "Only two students. And you never saw a school this high.",
+      "on_screen": "SADECE\n2 ÖĞRENCİ",
+      "score": 100.0,
+      "verdict": "STRONG"
+    },
+    {
+      "formula": "The Superlative",
+      "tr": "Senin okulun hiç bu kadar yüksek değildi: 2.400 metre, sadece iki öğrenci.",
+      "en": "Your school was never this high: 2,400 meters, only two students.",
+      "on_screen": "BU KADAR YÜKSEK\nOKUL GÖRDÜN MÜ?",
+      "score": 83.0,
+      "verdict": "STRONG"
+    },
+    {
+      "formula": "Nobody Tells You",
+      "tr": "2.400 metrede, sadece iki öğrenci; ve sen bu okulu hiç duymadın.",
+      "en": "2,400 meters up, only two students, and you have never heard of this school.",
+      "on_screen": "2.400 METREDE\n2 ÖĞRENCİ",
+      "score": 82.3,
+      "verdict": "STRONG"
+    },
+    {
+      "formula": "The Reveal",
+      "tr": "Bu okulun nerede olduğunu asla tahmin edemezsin: 2.400 metrede.",
+      "en": "You would never guess where this school is: 2,400 meters up.",
+      "on_screen": "BU OKUL\nNEREDE?",
+      "score": 77.8,
+      "verdict": "STRONG"
+    }
+  ],
+  "hook": {
+    "formula": "The Statistic",
+    "tr": "Sadece *iki öğrenci*. Bu kadar yüksek bir okul hiç görmedin.",
+    "en": "Only two students. And you never saw a school this high.",
+    "on_screen": "SADECE\n2 ÖĞRENCİ",
+    "score": 100.0,
+    "verdict": "STRONG"
+  }
 }

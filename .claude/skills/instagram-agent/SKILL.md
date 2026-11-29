@@ -32,6 +32,18 @@ Bu repo (Shorts Factory) merak uyandıran Türkçe 3D bilgi videoları üretir. 
   vurgulu kelimeler `*yıldızlı*`, her sahneye uygun 3D şablon (17 şablon: README tablosu), `post.caption`,
   konuya özel 3-5 `post.hashtags`, `sources`.
 
+### 2b. Kanca (/ig-reel ile puanlama)
+- Senaryoda `hook_options`: farklı formüllerden (`.claude/skills/ig-reel/hooks.json`) en az 3 kanca;
+  her biri `{formula, tr, en, on_screen}`. `en` aslına sadık İngilizce karşılıktır; ig-reel'in
+  `hookscore.py`'si İngilizce kurallarla çalıştığı için puanlama onun üzerinden yapılır.
+- `python -m factory hook content/scripts/<id>.json [--en "mevcut ilk cümlenin İngilizcesi"]` → sıralama.
+- ig-reel kuralı: en iyi kanca **50 altındaysa kanca yok**; zayıf ölçüte göre (STAKES/ADDRESS/FRONTLOAD…)
+  yeni kancalar yaz, tekrar puanla. Puan için gerçeği bükme: kanca da yalnızca kaynaklı bilgi içerir.
+- `--apply` ile kazananı 1. sahnenin başına ve ekran kartına (`title`, ≤6 kelime) yerleştir.
+  Kancadan sonraki cümle kancayı tekrar etmemeli; "neden önemli" (stake) cümlesi olmalı.
+- `factory new` bu döngüyü otomatik yapar (50 altındaysa bir kez yeniden yazdırır).
+- Üretimde gerçek ses süresi ölçülür (`timeline.hookSeconds`); 3 sn'yi aşarsa uyarı verir → kısalt.
+
 ### 3. Önizleme ve üretim
 - Hızlı kontrol: `python -m factory stills content/scripts/<id>.json` → `output/<id>/stills/` karelerine bak
   (yazı çakışması, boş kadraj, kırpılan etiket). Sorun varsa senaryodaki `visual`/`overlay.y` değerlerini düzelt.
@@ -42,6 +54,8 @@ Bu repo (Shorts Factory) merak uyandıran Türkçe 3D bilgi videoları üretir. 
 - `python -m factory ig content/scripts/<id>.json` → `output/<id>/instagram.json` ve `instagram.txt`.
   - Reels şart kontrolü (H.264, AAC, 9:16, ≤180 sn) `checks` alanında; sorun varsa düzeltmeden ilerleme.
   - Açıklama ≤2200 karakter, en fazla 5 hashtag; kapak karesi `videoCoverMilliseconds`.
+  - `/ig-caption`'ın `caption.py` denetimi otomatik çalışır (`caption_lint`): "…daha fazla" kesiminde
+    görünen ilk ~125 karakter, somut kanca, hashtag yeri, tek çağrı. WARN/FAIL varsa açıklamayı düzelt.
 - Açıklamayı kullanıcıya göster, istediği düzeltmeleri yap.
 
 ### 5. Planlama (Metricool)

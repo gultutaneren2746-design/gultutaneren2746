@@ -60,6 +60,12 @@ sıcaklık/anlaşılırlık EQ'su ve mikste hafif oda yankısı.
 python -m factory ig content/scripts/<id>.json   # Reels kontrolü + output/<id>/instagram.json / instagram.txt
 ```
 
+Kanca puanlama (`/ig-reel` entegrasyonu): senaryoya `hook_options` ekleyin, sonra
+`python -m factory hook content/scripts/<id>.json --apply` ile ig-reel'in `hookscore.py`'si sıralar ve
+en iyisini uygular (50 altı = kanca yok). `factory new` bunu otomatik yapar; üretimde kancanın gerçek ses
+süresi ölçülür (≤3 sn). `ig` komutu açıklamayı `/ig-caption`'ın `caption.py`'siyle denetler.
+Alt yazılar Instagram güvenli alanında (sağdaki 230 px boş) tutulur.
+
 `instagram.json`, Metricool'un planlama gövdesidir (REEL, kapak karesi, yapay zekâ beyanı, ≤5 hashtag);
 yalnızca videonun herkese açık URL'si eklenir. Claude Code'da **`/instagram-agent`** skill'i
 (`.claude/skills/instagram-agent/`) konudan Metricool planlamasına kadar tüm akışı yürütür ve her

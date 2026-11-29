@@ -52,7 +52,14 @@ Kurallar:
 - title: ekranın üstünde ilk sahnede görünen 2 satırlık merak başlığı ("\\n" ile böl), en fazla ~30 karakter.
 - id: Türkçe karakter içermeyen kebab-case.
 {VISUAL_DOC}
-Görselleri anlatımla eşleştir; aynı şablonu üst üste kullanma; son sahne genelde question."""
+Görselleri anlatımla eşleştir; aynı şablonu üst üste kullanma; son sahne genelde question.
+
+KANCA (hook_options): Aşağıdaki formüllerden konuya gerçekten uyan ÜÇ FARKLI formülle üç kanca yaz.
+Her biri: tr (seslendirilecek tek cümle, 5-12 kelime, ilk sözcüklerde sayı/somut ayrıntı, selamlama yok),
+en (aslına sadık İngilizce karşılık, puanlama bunun üzerinden yapılır; abartma), on_screen (en fazla 6 kelime).
+Kancalar da yalnızca doğrulanmış bilgiye dayanmalı. scenes[0].text ilk cümlesi 1. kanca olsun; sistem en yüksek
+puanlıyı otomatik yerleştirir.
+Formüller: {{FORMULAS}}"""
 
 
 class Pin(BaseModel):
@@ -159,14 +166,35 @@ class Post(BaseModel):
     hashtags: list[str]
 
 
+class HookOption(BaseModel):
+    formula: str          # hooks.json formül adı, ör. "The Superlative"
+    tr: str               # seslendirilecek Türkçe kanca cümlesi
+    en: str               # aslına sadık İngilizce karşılık (puanlama bunun üzerinden)
+    on_screen: str        # ekran kartı: en fazla 6 kelime, "\n" ile 2 satır
+
+
+class HookSet(BaseModel):
+    hook_options: list[HookOption]
+
+
 class Script(BaseModel):
     id: str
     title: str
     mood: Literal["mystery", "epic", "uplift", "tension"]
     ambience: Optional[Literal["wind"]] = None
     scenes: list[Scene]
+    hook_options: list[HookOption]
     post: Post
     sources: list[str]
+
+
+def _system() -> str:
+    try:
+        from .hooks import formulas
+        fl = "; ".join(f"{f['name']} ({f['template']})" for f in formulas())
+    except Exception:
+        fl = "Superlative, Statistic, Nobody Tells You, Contrarian Flip, Cold Open"
+    return SYSTEM.replace("{FORMULAS}", fl)
 
 
 def research(client: anthropic.Anthropic, topic: str) -> str:
@@ -194,7 +222,7 @@ def write_script(client: anthropic.Anthropic, topic: str, notes: str) -> dict:
         model=MODEL,
         max_tokens=16000,
         output_config={"effort": "high"},
-        system=SYSTEM,
+        system=_system(),
         messages=[{"role": "user", "content": f"Konu: {topic}\n\nAraştırma notları:\n{notes}\n\nBu konuda senaryoyu yaz."}],
         output_format=Script,
     )
@@ -205,10 +233,36 @@ def write_script(client: anthropic.Anthropic, topic: str, notes: str) -> dict:
     return data
 
 
+def rewrite_hooks(client: anthropic.Anthropic, script: dict, ranked: list[dict], notes: str) -> list[dict]:
+    """En iyi kanca 50'nin altındaysa puan dökümünü göstererek yeni üç kanca iste."""
+    report = "\n".join(f"{o['score']} {o['verdict']} en zayıf={o['weakest']} {o['checks']}: {o['en']}" for o in ranked)
+    resp = client.messages.parse(
+        model=MODEL, max_tokens=4000, output_config={"effort": "high"}, system=_system(),
+        messages=[{"role": "user", "content": f"Senaryo:\n{json.dumps(script['scenes'], ensure_ascii=False)}\n\n"
+                   f"Araştırma notları:\n{notes}\n\nKanca puanları (hepsi 50 altında):\n{report}\n\n"
+                   "Zayıf ölçütleri düzelten, farklı formüllerle üç yeni kanca yaz."}],
+        output_format=HookSet,
+    )
+    if resp.stop_reason == "refusal" or resp.parsed_output is None:
+        return []
+    return [h.model_dump() for h in resp.parsed_output.hook_options]
+
+
 def generate(topic: str, out_dir: Path = ROOT / "content" / "scripts") -> Path:
+    from . import hooks as H
     client = anthropic.Anthropic()
     notes = research(client, topic)
     script = write_script(client, topic, notes)
+    try:  # /ig-reel kanca puanlama döngüsü
+        ranked = H.rank(script.get("hook_options", []))
+        if ranked and ranked[0]["score"] < H.PASS:
+            ranked = H.rank([*script["hook_options"], *rewrite_hooks(client, script, ranked, notes)])
+        if ranked:
+            print(H.table(ranked))
+            H.apply(script, ranked[0])
+            script["hook_options"] = [{k: o[k] for k in ("formula", "tr", "en", "on_screen", "score", "verdict") if k in o} for o in ranked]
+    except FileNotFoundError as e:
+        print(f"kanca puanlama atlandı: {e}")
     out_dir.mkdir(parents=True, exist_ok=True)
     path = out_dir / f"{script['id']}.json"
     path.write_text(json.dumps(script, ensure_ascii=False, indent=2), encoding="utf-8")
