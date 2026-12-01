@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ember & Olive Catering | Turkish & Mediterranean Food</title>
+    <meta name="description" content="Fresh, hot Turkish & Mediterranean catering for groups of 10+ in Camberley & Surrey.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        ember: '#E07026',
+                        olive: '#5F7343',
+                        cream: '#F9F6F0',
+                        dark: '#2C2416',
+                        warm: '#F3E9D8',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        display: ['Playfair Display', 'serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto { content-visibility: auto; }
+            .text-shadow { text-shadow: 0 2px 10px rgba(0,0,0,0.3); }
+            .card-hover { transition: all 0.3s ease; }
+            .card-hover:hover { transform: translateY(-5px); box-shadow: 0 10px 30px rgba(95, 115, 67, 0.15); }
+            .scroll-reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s ease; }
+            .scroll-reveal.active { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body class="bg-cream text-dark antialiased font-sans">
+
+    <!-- Navbar -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-500 bg-dark/85 backdrop-blur-md">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="#home" class="flex items-center gap-2">
+                <span class="font-display text-2xl font-bold text-ember">Ember</span>
+                <span class="font-display text-2xl font-light text-olive">& Olive</span>
+            </a>
+
+            <div class="hidden md:flex items-center space-x-8 text-white/90">
+                <a href="#home" class="hover:text-ember transition-colors">Home</a>
+                <a href="#about" class="hover:text-ember transition-colors">About</a>
+                <a href="#services" class="hover:text-ember transition-colors">Services</a>
+                <a href="#menu" class="hover:text-ember transition-colors">Menu</a>
+                <a href="#contact" class="bg-ember/90 hover:bg-olive px-5 py-2 rounded-full transition-all">Get a Quote</a>
+            </div>
+
+            <button class="md:hidden text-white text-2xl" id="menuToggle" aria-label="Toggle menu">
+                <i class="fa fa-bars"></i>
+            </button>
+        </div>
+
+        <div id="mobileMenu" class="hidden md:hidden bg-dark/95 backdrop-blur-md">
+            <div class="container mx-auto px-4 py-4 flex flex-col space-y-4 text-white">
+                <a href="#home" class="py-2 hover:text-ember">Home</a>
+                <a href="#about" class="py-2 hover:text-ember">About</a>
+                <a href="#services" class="py-2 hover:text-ember">Services</a>
+                <a href="#menu" class="py-2 hover:text-ember">Menu</a>
+                <a href="#contact" class="bg-ember/80 text-center py-2 rounded-full mt-2">Get a Quote</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen flex items-center justify-center pt-20 bg-dark relative overflow-hidden">
+        <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=1920')] bg-cover bg-center opacity-40"></div>
+        <div class="absolute inset-0 bg-gradient-to-br from-dark/80 via-dark/50 to-olive/40"></div>
+        <div class="container mx-auto px-4 text-center relative z-10">
+            <div class="scroll-reveal">
+                <p class="text-ember text-lg md:text-xl mb-4 tracking-widest">TURKISH & MEDITERRANEAN CATERING</p>
+                <h1 class="font-display text-5xl md:text-8xl font-bold mb-6 text-shadow">
+                    <span class="text-ember">Ember</span> <span class="text-white">&</span> <span class="text-olive brightness-150">Olive</span>
+                </h1>
+                <p class="text-xl md:text-2xl text-white/90 mb-4">Fresh, Hot & Authentic Flavours</p>
+                <p class="text-lg text-white/70 max-w-xl mx-auto mb-10">Serving groups of 10+ in Camberley & Surrey</p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="#contact" class="bg-ember text-white px-8 py-3 rounded-full font-semibold hover:bg-olive transition-all shadow-lg">
+                        Request a Quote
+                    </a>
+                    <a href="#menu" class="border-2 border-white/40 text-white px-8 py-3 rounded-full font-semibold hover:bg-white hover:text-dark transition-all">
+                        View Menu
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="scroll-reveal">
+                    <p class="text-ember font-medium mb-3">Our Story</p>
+                    <h2 class="font-display text-4xl md:text-5xl font-bold text-dark mb-6">Passion on Every Plate</h2>
+                    <div class="w-20 h-1 bg-olive mb-8"></div>
+                    <p class="text-dark/70 text-lg mb-4">
+                        At Ember & Olive, we bring the warmth of Turkish and Mediterranean cuisine to your events. From our embers to your table — fresh, hot, and made with love.
+                    </p>
+                    <p class="text-dark/70 mb-6">
+                        Based in Camberley, we proudly serve Surrey and surrounding areas. Whether it's a wedding, corporate event, family gathering, or celebration — we bring authentic flavours that bring people together.
+                    </p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-full bg-ember/10 flex items-center justify-center text-ember text-xl">
+                            <i class="fa fa-users"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold">Groups of 10+</h4>
+                            <p class="text-sm text-dark/50">Serving any occasion</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="scroll-reveal relative">
+                    <div class="rounded-2xl overflow-hidden shadow-2xl">
+                        <img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=600" alt="Delicious food" class="w-full h-auto object-cover" loading="lazy">
+                    </div>
+                    <div class="absolute -bottom-6 -left-6 bg-ember text-white p-6 rounded-xl shadow-lg">
+                        <p class="text-3xl font-display font-bold">10+</p>
+                        <p class="text-sm opacity-90">Years Experience</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-24 bg-warm">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16 scroll-reveal">
+                <p class="text-olive font-medium mb-3">What We Do</p>
+                <h2 class="font-display text-4xl md:text-5xl font-bold text-dark mb-4">Our Services</h2>
+                <div class="w-20 h-1 bg-ember mx-auto mb-6"></div>
+                <p class="text-dark/60 max-w-xl mx-auto">Whatever the occasion, we bring the feast to you</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="scroll-reveal bg-white p-8 rounded-2xl shadow-sm card-hover">
+                    <div class="w-14 h-14 rounded-full bg-ember/10 flex items-center justify-center text-ember text-2xl mb-6">
+                        <i class="fa fa-heart"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Weddings & Celebrations</h3>
+                    <p class="text-dark/60">Make your special day unforgettable with authentic Mediterranean feasts for you and your guests.</p>
+                </div>
+
+                <div class="scroll-reveal bg-white p-8 rounded-2xl shadow-sm card-hover">
+                    <div class="w-14 h-14 rounded-full bg-olive/10 flex items-center justify-center text-olive text-2xl mb-6">
+                        <i class="fa fa-building"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Corporate Events</h3>
+                    <p class="text-dark/60">Impress your team and clients with fresh, delicious catering for meetings, parties and functions.</p>
+                </div>
+
+                <div class="scroll-reveal bg-white p-8 rounded-2xl shadow-sm card-hover">
+                    <div class="w-14 h-14 rounded-full bg-ember/10 flex items-center justify-center text-ember text-2xl mb-6">
+                        <i class="fa fa-home"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Private Parties</h3>
+                    <p class="text-dark/60">Birthdays, family gatherings or garden parties — hot, fresh food delivered straight to your door.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="py-24 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16 scroll-reveal">
+                <p class="text-ember font-medium mb-3">Our Offerings</p>
+                <h2 class="font-display text-4xl md:text-5xl font-bold text-dark mb-4">Sample Menu</h2>
+                <div class="w-20 h-1 bg-olive mx-auto mb-6"></div>
+                <p class="text-dark/60 max-w-xl mx-auto">Customised menus available — ask for a full quote!</p>
+            </div>
+
+            <div class="max-w-3xl mx-auto">
+                <div class="scroll-reveal mb-12">
+                    <h3 class="text-2xl font-display font-semibold text-ember mb-6">🥗 Cold Mezze</h3>
+                    <div class="space-y-3">
+                        <div class="flex justify-between gap-4 py-2 border-b border-gray-100">
+                            <span class="font-medium">Hummus</span><span class="text-dark/50 text-right">Creamy chickpea dip</span>
+                        </div>
+                        <div class="flex justify-between gap-4 py-2 border-b border-gray-100">
+                            <span class="font-medium">Tzatziki</span><span class="text-dark/50 text-right">Yoghurt, cucumber & garlic</span>
+                        </div>
+                        <div class="flex justify-between gap-4 py-2 border-b border-gray-100">
+                            <span class="font-medium">Babaganoush</span><span class="text-dark/50 text-right">Smoky roasted aubergine</span>
+                        </div>
+                        <div class="flex justify-between gap-4 py-2 border-b border-gray-100">
+                            <span class="font-medium">Shepherd's Salad</span><span class="text-dark/50 text-right">Fresh chopped vegetables</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="scroll-reveal mb-12">
+                    <h3 class="text-2xl font-display font-semibold text-olive mb-6">🔥 Hot Mezze</h3>
+                    <div class="space-y-3">
+                        <div class="flex justify-between gap-4 py-2 border-b border-gray-100">
+                            <span class="font-medium">Halloumi</span><span class="text-dark/50 text-right">Grilled Cypriot cheese</span>
+                        </div>
+                        <div class="flex justify-between gap-4 py-2 border-b border-gray-100">
+                            <span class="font-medium">Calamari</span><span class="text-dark/50 text-right">Crispy fried squid</span>
+                        </div>
+                        <div class="flex justify-between gap-4 py-2 border-b border-gray-100">
+                            <span class="font-medium">Falafel</span><span class="text-dark/50 text-right">Crispy chickpea fritters</span>
+                        </div>
+                        <div class="flex justify-between gap-4 py-2 border-b border-gray-100">
+                            <span class="font-medium">Sigara Boregi</span><span class="text-dark/50 text-right">Feta cheese pastry rolls</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="scroll-reveal">
+                    <h3 class="text-2xl font-display font-semibold text-ember mb-6">🍖 Main Grills</h3>
+                    <div class="space-y-3">
+                        <div class="flex justify-between gap-4 py-2 border-b border-gray-100">
+                            <span class="font-medium">Adana Kebab</span><span class="text-dark/50 text-right">Spiced minced lamb</span>
+                        </div>
+                        <div class="flex justify-between gap-4 py-2 border-b border-gray-100">
+                            <span class="font-medium">Chicken Shish</span><span class="text-dark/50 text-right">Marinated chicken breast</span>
+                        </div>
+                        <div class="flex justify-between gap-4 py-2 border-b border-gray-100">
+                            <span class="font-medium">Lamb Chops</span><span class="text-dark/50 text-right">Tender grilled lamb</span>
+                        </div>
+                        <div class="flex justify-between gap-4 py-2 border-b border-gray-100">
+                            <span class="font-medium">Mixed Grill</span><span class="text-dark/50 text-right">Selection of our favourites</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center mt-10 scroll-reveal">
+                    <p class="text-dark/60 italic mb-4">Prices vary by group size and menu selection</p>
+                    <a href="#contact" class="inline-block bg-olive text-white px-6 py-3 rounded-full hover:bg-ember transition-all">
+                        Get Your Custom Quote →
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 bg-warm">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16 scroll-reveal">
+                <p class="text-olive font-medium mb-3">Get in Touch</p>
+                <h2 class="font-display text-4xl md:text-5xl font-bold text-dark mb-4">Request a Quote</h2>
+                <div class="w-20 h-1 bg-ember mx-auto mb-6"></div>
+                <p class="text-dark/60 max-w-xl mx-auto">Tell us about your event and we'll get back to you with a tailored menu and price.</p>
+            </div>
+
+            <div class="max-w-3xl mx-auto scroll-reveal">
+                <form id="quoteForm" class="bg-white p-8 md:p-10 rounded-2xl shadow-sm space-y-5">
+                    <div class="grid md:grid-cols-2 gap-5">
+                        <div>
+                            <label for="name" class="block text-sm font-medium mb-2">Your name</label>
+                            <input type="text" id="name" name="name" required class="w-full px-4 py-3 rounded-lg border border-gray-200 focus:outline-none focus:border-ember focus:ring-2 focus:ring-ember/20">
+                        </div>
+                        <div>
+                            <label for="email" class="block text-sm font-medium mb-2">Email</label>
+                            <input type="email" id="email" name="email" required class="w-full px-4 py-3 rounded-lg border border-gray-200 focus:outline-none focus:border-ember focus:ring-2 focus:ring-ember/20">
+                        </div>
+                        <div>
+                            <label for="phone" class="block text-sm font-medium mb-2">Phone</label>
+                            <input type="tel" id="phone" name="phone" class="w-full px-4 py-3 rounded-lg border border-gray-200 focus:outline-none focus:border-ember focus:ring-2 focus:ring-ember/20">
+                        </div>
+                        <div>
+                            <label for="guests" class="block text-sm font-medium mb-2">Number of guests</label>
+                            <input type="number" id="guests" name="guests" min="10" placeholder="10+" required class="w-full px-4 py-3 rounded-lg border border-gray-200 focus:outline-none focus:border-ember focus:ring-2 focus:ring-ember/20">
+                        </div>
+                        <div>
+                            <label for="date" class="block text-sm font-medium mb-2">Event date</label>
+                            <input type="date" id="date" name="date" class="w-full px-4 py-3 rounded-lg border border-gray-200 focus:outline-none focus:border-ember focus:ring-2 focus:ring-ember/20">
+                        </div>
+                        <div>
+                            <label for="eventType" class="block text-sm font-medium mb-2">Event type</label>
+                            <select id="eventType" name="eventType" class="w-full px-4 py-3 rounded-lg border border-gray-200 bg-white focus:outline-none focus:border-ember focus:ring-2 focus:ring-ember/20">
+                                <option>Wedding / Celebration</option>
+                                <option>Corporate Event</option>
+                                <option>Private Party</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div>
+                        <label for="message" class="block text-sm font-medium mb-2">Tell us more</label>
+                        <textarea id="message" name="message" rows="4" placeholder="Dietary requirements, venue, menu ideas..." class="w-full px-4 py-3 rounded-lg border border-gray-200 focus:outline-none focus:border-ember focus:ring-2 focus:ring-ember/20"></textarea>
+                    </div>
+                    <button type="submit" class="w-full bg-ember text-white py-3 rounded-full font-semibold hover:bg-olive transition-all shadow-lg">
+                        Send Request
+                    </button>
+                    <p class="text-xs text-dark/50 text-center">We serve groups of 10+ in Camberley & Surrey.</p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white/70 py-12">
+        <div class="container mx-auto px-4 text-center">
+            <a href="#home" class="inline-flex items-center gap-2 mb-4">
+                <span class="font-display text-2xl font-bold text-ember">Ember</span>
+                <span class="font-display text-2xl font-light text-olive brightness-150">& Olive</span>
+            </a>
+            <p class="mb-2">Turkish & Mediterranean Catering · Camberley, Surrey</p>
+            <p class="text-sm text-white/40">&copy; <span id="year"></span> Ember & Olive. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // TODO: replace with the business's real email address
+        const CONTACT_EMAIL = 'hello@example.com';
+
+        const menuToggle = document.getElementById('menuToggle');
+        const mobileMenu = document.getElementById('mobileMenu');
+        menuToggle.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+        mobileMenu.querySelectorAll('a').forEach(a =>
+            a.addEventListener('click', () => mobileMenu.classList.add('hidden')));
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(e => {
+                if (e.isIntersecting) {
+                    e.target.classList.add('active');
+                    observer.unobserve(e.target);
+                }
+            });
+        }, { threshold: 0.12 });
+        document.querySelectorAll('.scroll-reveal').forEach(el => observer.observe(el));
+
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        document.getElementById('quoteForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const f = new FormData(e.target);
+            const body = [
+                `Name: ${f.get('name')}`,
+                `Email: ${f.get('email')}`,
+                `Phone: ${f.get('phone') || '-'}`,
+                `Guests: ${f.get('guests')}`,
+                `Date: ${f.get('date') || '-'}`,
+                `Event type: ${f.get('eventType')}`,
+                '',
+                f.get('message') || ''
+            ].join('\n');
+            window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Quote request – ' + f.get('name'))}&body=${encodeURIComponent(body)}`;
+        });
+    </script>
+</body>
+</html>
